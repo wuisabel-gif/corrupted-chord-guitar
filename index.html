@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Corrupted Chord – EE 202L final project</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <span>EE 202L · Fall 2026 · USC</span>
+  <nav>
+    <a href="#idea">Idea</a>
+    <a href="#guitar">Guitar</a>
+    <a href="#filter">Filter</a>
+    <a href="#pcb">PCB</a>
+    <a href="#testing">Testing</a>
+    <a href="#demo">Demo</a>
+  </nav>
+</header>
+
+<main>
+<div class="hero">
+  <h1>The Corrupted Chord</h1>
+  <p class="sub">A cigar-box electric guitar with an active notch filter that makes one note disappear.</p>
+  <img src="assets/guitar-hero.jpg" alt="The finished cigar-box guitar standing in the lab, strings on, red box body and wooden neck">
+</div>
+
+<section id="idea">
+  <h2>The idea</h2>
+  <p>Our final project for EE 202L Linear Circuits was to build a guitar and then "corrupt" it on purpose. A notch filter is a circuit that passes every frequency except a narrow band around one centre frequency, where the output drops close to zero. We put one between the pickup and the amplifier and tuned it to 196 Hz, which is the fundamental of the open G string.</p>
+  <p>The point of the exercise is selectivity. The neighbouring notes, F# at 185 Hz and G# at 208 Hz, are only about 6% away from G, so a lazy filter would quiet them too. We needed a notch narrow enough that playing G sounds thin and strange while F# and G# come through untouched. That pushed the design toward a twin-T notch with positive feedback (a "bootstrapped" twin-T), which lets the Q be set by a resistor divider instead of by the RC network alone.</p>
+</section>
+
+<section id="guitar">
+  <h2>The guitar</h2>
+  <p>The body is a red cigar-style box with a wooden neck running straight through it. It has six strings, piano-pin tuners at the head and bridge screws at the tail. A Seymour Duncan pickup sits under the strings and a 1/4" jack on the box goes to a small speaker. The filter board, 9 V battery, on/off switch and power LED all live inside the box.</p>
+  <div class="row">
+    <figure>
+      <img src="assets/guitar-before-strings.jpg" alt="Guitar from above before the strings were put on: wooden neck through the red box, Seymour Duncan pickup mounted">
+      <figcaption>Neck through the box and pickup in place, before stringing.</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/inside-box-1.jpg" alt="Inside the box: PCB, 9 V battery, green LED on, switch and jack">
+      <figcaption>Inside the box: PCB, battery, switch, jack. Green LED means the board is powered.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="filter">
+  <h2>The filter</h2>
+  <figure>
+    <img src="assets/schematic.png" alt="KiCad schematic of the twin-T notch filter with preamp, buffers and charge pump">
+    <figcaption>KiCad schematic of the notch filter board.</figcaption>
+  </figure>
+  <p>The signal path is: pickup → non-inverting preamp (gain 10, set by 9.1k/1k) → twin-T network → unity-gain buffer → output. The twin-T is two T-shaped RC branches in parallel: a series-R/shunt-C branch and a series-C/shunt-R branch. At the centre frequency the two branches cancel and nothing reaches the output. On its own a passive twin-T has a Q of only about 0.25, so it would eat the neighbouring notes.</p>
+  <p>The bootstrap fixes that. A second buffer takes a fraction <em>α</em> of the output and feeds it back to the bottom of the twin-T (the shunt C and shunt R) instead of grounding them. With <em>α</em> close to 1 the notch gets much narrower: Q ≈ 1/(4(1 − α)). Our 470 Ω / 68 kΩ divider gives α = 0.993 and a design Q of about 36, which is a bandwidth of roughly 5 Hz around 196 Hz. The LM324 has four op-amps: preamp, two buffers, one spare. A TC7660 charge pump makes −9 V from the single 9 V battery so everything runs on ±9 V and the audio can sit at ground.</p>
+  <table>
+    <tr><th>Part</th><th>Value</th><th>Note</th></tr>
+    <tr><td>C (all three)</td><td>0.22 µF</td><td>shunt cap is two 0.22 µF in parallel = 0.44 µF (2C)</td></tr>
+    <tr><td>Ideal R</td><td>3.69 kΩ</td><td>R = 1 / (2π · 196 Hz · 0.22 µF)</td></tr>
+    <tr><td>R1</td><td>5 kΩ 25-turn trimmer (Bourns 3296W)</td><td>nominal 3.612 kΩ</td></tr>
+    <tr><td>R2</td><td>3.3 kΩ + 470 Ω = 3.77 kΩ</td><td>fixed</td></tr>
+    <tr><td>R3 (shunt, R/2)</td><td>5 kΩ 25-turn trimmer (Bourns 3296W)</td><td>nominal 1.8455 kΩ</td></tr>
+    <tr><td>Feedback divider</td><td>470 Ω / 68 kΩ</td><td>α = 0.993, Q ≈ 36, BW ≈ 5 Hz</td></tr>
+    <tr><td>Preamp gain</td><td>10</td><td>9.1 kΩ / 1 kΩ, non-inverting</td></tr>
+    <tr><td>Op-amp</td><td>LM324</td><td>preamp + 2 buffers + 1 spare</td></tr>
+    <tr><td>Negative rail</td><td>TC7660</td><td>−9 V from the 9 V battery</td></tr>
+    <tr><td>Power LED</td><td>green, 1 kΩ series</td><td>on/off switch header, IN and OUT headers</td></tr>
+  </table>
+  <p>We started with hand calculations, then simulated in LTspice and KiCad's ngspice, then built it on a breadboard before committing to a PCB. The trimmers are there because a 1% mistune at Q = 36 is enough to move the notch off the string.</p>
+</section>
+
+<section id="pcb">
+  <h2>The PCB</h2>
+  <p>The board (id 4018) was drawn in KiCad. SMD parts on the front were reflowed on a hot plate; the through-hole parts and the back side were hand soldered.</p>
+  <div class="row">
+    <figure>
+      <img src="assets/render-top.png" alt="KiCad 3D render of the board top">
+      <figcaption>KiCad render, top.</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/render-bottom.png" alt="KiCad 3D render of the board bottom">
+      <figcaption>KiCad render, bottom.</figcaption>
+    </figure>
+  </div>
+  <figure>
+    <img src="assets/layout-front-copper.png" alt="KiCad layout, front copper layer">
+    <figcaption>Front copper layout.</figcaption>
+  </figure>
+  <div class="row">
+    <figure>
+      <img src="assets/pcb-front.jpg" alt="Assembled PCB front with the two trimmers and the headers, red and orange wires into the 9 V header">
+      <figcaption>Front: trimmers, IN/OUT/power headers.</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/pcb-back.jpg" alt="PCB back side with hand-soldered SMD parts">
+      <figcaption>Back: hand-soldered SMD parts.</figcaption>
+    </figure>
+  </div>
+  <div class="row">
+    <figure>
+      <img src="assets/soldering-station.jpg" alt="Soldering station with helping hands holding the board">
+      <figcaption>Helping hands.</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/soldering-magnifier.jpg" alt="Soldering under the magnifier">
+      <figcaption>Under the magnifier.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="testing">
+  <h2>Testing</h2>
+  <p>Bring-up was done with a function generator on the IN header and an oscilloscope on IN and OUT. We first set the trimmers to their nominal values with a meter, then swept the generator around 196 Hz and nudged R1 and R3 until the output dip sat on 196 Hz and was as deep as we could get it. With a 218 mVpp sine at 196 Hz on the input (yellow trace) the output (blue trace) collapses, while a few Hz either side it comes back to nearly full amplitude.</p>
+  <figure>
+    <img src="assets/bench-probes.jpg" alt="Board on the bench with scope probes clipped on">
+    <figcaption>Probes on IN and OUT.</figcaption>
+  </figure>
+  <div class="row">
+    <figure>
+      <img src="assets/scope-1.jpg" alt="Tektronix scope screen: yellow input 218 mVpp at 196 Hz, blue output much smaller">
+      <figcaption>Yellow: input, 218 mVpp at 196 Hz. Blue: output at the notch.</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/scope-2.jpg" alt="Second scope capture of input and output around the notch frequency">
+      <figcaption>Same measurement, second capture.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="problems">
+  <h2>Problems we hit</h2>
+  <p>After reworking the capacitors the power LED would not light and we spent a while poking at the TC7660 and the LED resistor before noticing that the 9 V battery had simply not been put back in. Then the notch looked shallow. With Q near 36 the filter's own resonance sits right next to the notch, so a tiny mistune in R1 or R3 lets the resonant peak fill the notch in and the dip almost vanishes. The fix was to short out the feedback resistor (dropping Q back to a passive twin-T), tune R1 and R3 for the deepest notch while it was wide and forgiving, and then restore the feedback. With the twin-T balanced first, the high-Q notch landed on 196 Hz.</p>
+</section>
+
+<section id="demo" class="demo">
+  <h2>Demo</h2>
+  <div class="row">
+    <figure>
+      <img src="assets/playing.gif" alt="Playing the guitar through the small speaker" width="360">
+      <figcaption>Playing through the speaker.</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/inside-box.gif" alt="Inside the box with the LED on" width="360">
+      <figcaption>Inside the box, filter powered up.</figcaption>
+    </figure>
+  </div>
+  <figure>
+    <img src="assets/inside-box-2.jpg" alt="Second photo of the electronics inside the box">
+    <figcaption>Everything that fits in a cigar box.</figcaption>
+  </figure>
+</section>
+</main>
+
+<footer>
+  Lana Gibbs and Isabella Wu · EE 202L Linear Circuits, University of Southern California, Fall 2026
+</footer>
+</body>
+</html>
