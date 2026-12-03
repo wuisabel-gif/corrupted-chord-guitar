@@ -2,9 +2,9 @@
 
 Final project for EE 202L Linear Circuits (USC, Fall 2026) by Lana Gibbs and Isabella Wu.
 
-A cigar-box electric guitar (wooden neck through a red box, six strings, Seymour Duncan pickup, 1/4" jack to a small speaker) with an active twin-T notch filter on a custom PCB. The filter suppresses the open G string fundamental at 196 Hz while leaving the neighbouring notes (F# 185 Hz, G# 208 Hz) alone.
+A USC-box electric guitar (wooden neck through a red USC box, six strings, Seymour Duncan pickup, 1/4" jack to a small speaker) with an active twin-T notch filter on a custom PCB. The filter suppresses the open G string fundamental at 196 Hz while leaving the neighbouring notes (F# 185 Hz, G# 208 Hz) alone.
 
-The board (id 4018) uses an LM324 (gain-10 preamp, two unity-gain buffers for the positive-feedback bootstrap, one spare), a TC7660 charge pump for the -9 V rail, and a twin-T with C = 0.22 uF, R2 = 3.77k fixed and R1/R3 as 5k 25-turn trimmers. A 470/68k feedback divider gives alpha = 0.993 and a design Q of about 36 (about 5 Hz bandwidth).
+The board (id 4018) uses an LM324 (gain-10 preamp, two unity-gain buffers for the positive-feedback bootstrap, one spare), a TC7660 charge pump for the -9 V rail, and a twin-T with C = 0.22 uF, R2 = 3.77k fixed and R1/R3 as 5k 25-turn trimmers. A 470/68k feedback divider gives alpha = 0.993 and a design Q of about 36 (about 5 Hz bandwidth). The SMD parts on the front of the board were reflowed on a hot plate; the back side and the through-hole parts were hand soldered.
 
 ## What is in this repo
 
