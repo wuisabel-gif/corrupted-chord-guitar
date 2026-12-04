@@ -11,6 +11,8 @@ The board (id 4018) uses an LM324 (gain-10 preamp, two unity-gain buffers for th
 - `index.html` – the project page (hero, idea, guitar, filter, PCB, testing, problems, demo)
 - `style.css` – the page styling
 - `assets/` – photos, KiCad renders, schematic, and two short demo GIFs
+- `pcb/4018/` – KiCad project for the filter board: `4018.kicad_sch`, `4018.kicad_pcb`, `4018.kicad_pro`, schematic PDF, netlist and 3D renders
+- `pcb/lib/`, `pcb/components/` – the custom symbols, footprints and STEP models the project uses (LM324, TC7660, 3296W trimmers)
 - `README.md` – this file
 
 ## Hosting
