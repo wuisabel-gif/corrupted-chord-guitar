@@ -8,7 +8,54 @@ Final project for EE 202L Linear Circuits (USC, Fall 2026) by Lana Gibbs and Isa
 
 A custom-box electric guitar (wooden neck through a red custom box, six strings, Seymour Duncan pickup, 1/4" jack to a small speaker) with an active twin-T notch filter on a custom PCB. The filter suppresses the open G string fundamental at 196 Hz while leaving the neighbouring notes (F# 185 Hz, G# 208 Hz) alone.
 
-The board (id 4018) uses an LM324 (gain-10 preamp, two unity-gain buffers for the positive-feedback bootstrap, one spare), a TC7660 charge pump for the -9 V rail, and a twin-T with C = 0.22 uF, R2 = 3.77k fixed and R1/R3 as 5k 25-turn trimmers. A 470/68k feedback divider gives alpha = 0.993 and a design Q of about 36 (about 5 Hz bandwidth). The SMD parts on the front of the board were reflowed on a hot plate; the back side and the through-hole parts were hand soldered.
+## The filter board (PCB 4018)
+
+A 2-layer board drawn in KiCad. It sits between the pickup and the output jack and runs from one 9 V battery.
+
+### Signal chain
+
+`pickup -> preamp (x10.1) -> twin-T notch -> output buffer -> 1/4" jack`, with a second buffer feeding a fraction of the output back to the bottom of the twin-T (bootstrap) to sharpen the notch.
+
+| Block | Parts | Notes |
+|---|---|---|
+| Preamp | LM324 op-amp 3, 9.1 kΩ / 1 kΩ | non-inverting, gain = 1 + 9.1k/1k = 10.1 (+20 dB) |
+| Twin-T | 2 × 0.22 µF series, 0.44 µF shunt (two 0.22 µF in parallel), R1, R2 series, R3 shunt | f0 = 1/(2πRC), needs R = 3.69 kΩ for 196 Hz |
+| Output buffer | LM324 op-amp 1 | unity gain, keeps the load off the twin-T |
+| Feedback buffer | LM324 op-amp 2, RQ1 = 470 Ω, RQ2 = 68 kΩ | α = 68k / (68k + 470) = 0.993 |
+| Negative rail | TC7660 charge pump, 10 µF caps | makes −9 V from the battery so the op-amps run on ±9 V |
+| Power | 9 V battery, slide switch, green LED with 1 kΩ | LM324 op-amp 4 is unused |
+
+### Transfer function
+
+```
+H(s) = G * (s^2 + w0^2) / (s^2 + 4(1 - a) w0 s + w0^2)      w0 = 1/(RC),  Q = 1 / (4(1 - a))
+```
+
+- Passive twin-T (a = 0): Q = 0.25, far too wide. F# (185 Hz) and G# (208 Hz) would be cut too.
+- With a = 0.993: Q ≈ 36, bandwidth ≈ 5.4 Hz.
+- Calculated loss at the neighbours: −0.24 dB at 185 Hz, −0.23 dB at 208 Hz.
+- LTspice: +20 dB passband, notch about 39 dB deep near 196 Hz.
+
+### Component values
+
+| Ref | Value | Why |
+|---|---|---|
+| C (series) | 0.22 µF × 2 | twin-T series caps |
+| C3 (shunt) | 0.44 µF | must be 2C, built from two 0.22 µF |
+| R2 | 3.3 kΩ + 470 Ω = 3.77 kΩ | fixed series arm |
+| R1 | 5 kΩ 25-turn trimmer (Bourns 3296W), set near 3.6 kΩ | sets the notch frequency |
+| R3 | 5 kΩ 25-turn trimmer, set near 1.85 kΩ (R/2) | sets the notch depth |
+| RQ1 / RQ2 | 470 Ω / 68 kΩ | feedback divider, sets Q |
+
+At Q ≈ 36 a 1 % change in R1 moves the notch by about 1 Hz, which is why R1 and R3 are trimmers (about 200 Ω per turn) and not fixed resistors.
+
+### Assembly and tuning
+
+- SMD parts on the front were reflowed on a hot plate; the back side and through-hole parts (trimmers, jack, switch) were hand soldered.
+- Bring-up: check ±9 V at the LM324 pins first. With no battery in, nothing responds to the trimmers.
+- Tuning: short RQ2 to drop the Q, drive 196 Hz from a function generator, turn R1 and R3 for the smallest output on the scope, then remove the short and touch up R1.
+
+KiCad sources are in [`pcb/4018/`](pcb/4018) (schematic PDF: [`4018.pdf`](pcb/4018/4018.pdf)).
 
 ## Photos
 
@@ -40,7 +87,7 @@ The board (id 4018) uses an LM324 (gain-10 preamp, two unity-gain buffers for th
 
 ## What is in this repo
 
-- `index.html` – the project page (hero, idea, guitar, filter, PCB, testing, problems, demo)
+- `index.html` – the project page (description, details, components, build instructions, files)
 - `style.css` – the page styling
 - `assets/` – photos, KiCad renders, schematic, and two short demo GIFs
 - `pcb/4018/` – KiCad project for the filter board: `4018.kicad_sch`, `4018.kicad_pcb`, `4018.kicad_pro`, schematic PDF, netlist and 3D renders
