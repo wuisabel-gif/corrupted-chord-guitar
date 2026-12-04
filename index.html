@@ -45,6 +45,16 @@
       <figcaption>Inside the box: PCB, battery, switch, jack. Green LED means the board is powered.</figcaption>
     </figure>
   </div>
+  <div class="row">
+    <figure>
+      <img src="assets/headstock.jpg" alt="Close-up of the headstock with six piano-pin tuners and strings wound on">
+      <figcaption>Piano-pin tuners at the head.</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/guitar_locker.jpg" alt="The strung guitar with the USC box body standing in a locker">
+      <figcaption>Strung and tuned, USC box body.</figcaption>
+    </figure>
+  </div>
 </section>
 
 <section id="filter">
@@ -68,12 +78,36 @@
     <tr><td>Negative rail</td><td>TC7660</td><td>−9 V from the 9 V battery</td></tr>
     <tr><td>Power LED</td><td>green, 1 kΩ series</td><td>on/off switch header, IN and OUT headers</td></tr>
   </table>
-  <p>We started with hand calculations, then simulated in LTspice and KiCad's ngspice, then built it on a breadboard before committing to a PCB. The trimmers are there because a 1% mistune at Q = 36 is enough to move the notch off the string.</p>
+  <p>We started with hand calculations, then simulated in LTspice, then built it on a breadboard before committing to a PCB. The trimmers are there because a 1% mistune at Q = 36 is enough to move the notch off the string.</p>
+  <figure>
+    <img src="assets/ltspice.jpg" alt="LTspice AC sweep from 150 to 250 Hz: +20 dB passband with a sharp notch down to about -19 dB near 196 Hz">
+    <figcaption>LTspice AC sweep with the LM324 model and the 10x preamp: +20 dB passband, notch bottom near &minus;19 dB, so about 39 dB deep.</figcaption>
+  </figure>
+  <div class="row">
+    <figure>
+      <img src="assets/breadboard.jpg" alt="Breadboard prototype of the notch filter with an LM324, capacitors, resistors and two trimmers">
+      <figcaption>Breadboard prototype on the bench supply at &plusmn;9 V.</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/bb_scope.jpg" alt="Oscilloscope showing a 196 Hz input sine on channel 1 and a flat output on channel 2">
+      <figcaption>At 196 Hz the input (yellow, 20 mV/div) is a clean sine and the output (blue, 1 V/div) is flat: the notch works.</figcaption>
+    </figure>
+  </div>
 </section>
 
 <section id="pcb">
   <h2>The PCB</h2>
   <p>The board (id 4018) was drawn in KiCad. SMD parts on the front were reflowed on a hot plate; the through-hole parts and the back side were hand soldered.</p>
+  <div class="row">
+    <figure>
+      <img src="assets/board_front2.jpg" alt="Finished board held in hand: LM324, TC7660, trimmers and headers with wires plugged in">
+      <figcaption>The finished board wired into the box.</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/board_edge.jpg" alt="Edge view of the board showing the hand-soldered back side">
+      <figcaption>Back side, hand soldered.</figcaption>
+    </figure>
+  </div>
   <div class="row">
     <figure>
       <img src="assets/render-top.png" alt="KiCad 3D render of the board top">
