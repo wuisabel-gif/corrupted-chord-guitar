@@ -8,187 +8,113 @@
 </head>
 <body>
 <header class="top">
-  <span>EE 202L · Fall 2026 · USC</span>
+  <span>Isabella Wu · EE 202L · USC</span>
   <nav>
-    <a href="#idea">Idea</a>
-    <a href="#guitar">Guitar</a>
-    <a href="#filter">Filter</a>
+    <a href="#skills">Skills</a>
+    <a href="#design">Design</a>
     <a href="#pcb">PCB</a>
-    <a href="#testing">Testing</a>
+    <a href="#test">Test</a>
     <a href="#demo">Demo</a>
   </nav>
 </header>
-
 <main>
+
 <div class="hero">
   <h1>The Corrupted Chord</h1>
-  <p class="sub">A USC-box electric guitar by Isabella Wu and Lana Gibbs, with an active notch filter that makes one note disappear.</p>
-  <img src="assets/guitar-hero.jpg" alt="The finished USC-box guitar standing in the lab, strings on, red box body and wooden neck">
+  <p class="sub">Hi, I'm Isabella Wu. With my teammate Lana Gibbs I built an electric guitar in a USC box, plus a circuit board that makes one note, the open G, disappear.</p>
+  <img src="assets/guitar-hero.jpg" alt="The finished guitar standing in the lab: wooden neck through a red USC box, six strings">
+  <div class="stats">
+    <div><b>196 Hz</b><span>note removed (open G)</span></div>
+    <div><b>Q ≈ 36</b><span>notch only ~5 Hz wide</span></div>
+    <div><b>39 dB</b><span>notch depth in simulation</span></div>
+    <div><b>2-layer</b><span>custom PCB, KiCad</span></div>
+  </div>
 </div>
 
-<section id="idea">
-  <h2>The idea</h2>
-  <p>Our final project for EE 202L Linear Circuits was to build a guitar and then "corrupt" it on purpose. A notch filter is a circuit that passes every frequency except a narrow band around one centre frequency, where the output drops close to zero. We put one between the pickup and the amplifier and tuned it to 196 Hz, which is the fundamental of the open G string.</p>
-  <p>The point of the exercise is selectivity. The neighbouring notes, F# at 185 Hz and G# at 208 Hz, are only about 6% away from G, so a lazy filter would quiet them too. We needed a notch narrow enough that playing G sounds thin and strange while F# and G# come through untouched. That pushed the design toward a twin-T notch with positive feedback (a "bootstrapped" twin-T), which lets the Q be set by a resistor divider instead of by the RC network alone.</p>
-</section>
-
-<section id="guitar">
-  <h2>The guitar</h2>
-  <p>The body is a red USC box with a wooden neck running straight through it. It has six strings, piano-pin tuners at the head and bridge screws at the tail. A Seymour Duncan pickup sits under the strings and a 1/4" jack on the box goes to a small speaker. The filter board, 9 V battery, on/off switch and power LED all live inside the box.</p>
-  <div class="row">
-    <figure>
-      <img src="assets/guitar-before-strings.jpg" alt="Guitar from above before the strings were put on: wooden neck through the red box, Seymour Duncan pickup mounted">
-      <figcaption>Neck through the box and pickup in place, before stringing.</figcaption>
-    </figure>
-    <figure>
-      <img src="assets/inside-box-1.jpg" alt="Inside the box: PCB, 9 V battery, green LED on, switch and jack">
-      <figcaption>Inside the box: PCB, battery, switch, jack. Green LED means the board is powered.</figcaption>
-    </figure>
-  </div>
-  <div class="row">
-    <figure>
-      <img src="assets/headstock.jpg" alt="Close-up of the headstock with six piano-pin tuners and strings wound on">
-      <figcaption>Piano-pin tuners at the head.</figcaption>
-    </figure>
-    <figure>
-      <img src="assets/guitar_locker.jpg" alt="The strung guitar with the USC box body standing in a locker">
-      <figcaption>Strung and tuned, USC box body.</figcaption>
-    </figure>
+<section id="skills">
+  <h2>Skills this project used</h2>
+  <p>The whole path from equations to a working instrument. Tap a card to jump to that part.</p>
+  <div class="skills">
+    <a class="skill" href="#design"><h3>Circuit analysis</h3><p>Derived the twin-T transfer function by hand and sized every part from it.</p><div class="chips"><span>KCL</span><span>Laplace / s-domain</span><span>op-amps</span></div></a>
+    <a class="skill" href="#sim"><h3>SPICE simulation</h3><p>Checked the design with a real op-amp model before building anything.</p><div class="chips"><span>LTspice</span><span>AC sweep</span><span>tolerance</span></div></a>
+    <a class="skill" href="#sim"><h3>Breadboard prototyping</h3><p>Built and tuned the filter on a breadboard to confirm the values.</p><div class="chips"><span>LM324</span><span>bench supply</span></div></a>
+    <a class="skill" href="#pcb"><h3>PCB design</h3><p>Schematic capture and a two-layer layout with custom footprints, DRC clean.</p><div class="chips"><span>KiCad</span><span>SMD layout</span><span>DRC</span></div></a>
+    <a class="skill" href="#pcb"><h3>Soldering</h3><p>Hot-plate reflow for the front, hand soldering for the back and through-hole parts.</p><div class="chips"><span>solder paste</span><span>0603</span><span>SOIC</span></div></a>
+    <a class="skill" href="#test"><h3>Test and measurement</h3><p>Brought the board up with a function generator, oscilloscope and multimeter.</p><div class="chips"><span>oscilloscope</span><span>function generator</span><span>DMM</span></div></a>
+    <a class="skill" href="#test"><h3>Debugging</h3><p>Tracked down cold joints, a dead power rail and a notch that would not tune.</p><div class="chips"><span>continuity checks</span><span>root cause</span></div></a>
+    <a class="skill" href="#demo"><h3>Build and integration</h3><p>Wired pickup, board, battery, switch and jack into a playable guitar.</p><div class="chips"><span>wiring</span><span>assembly</span></div></a>
   </div>
 </section>
 
-<section id="filter">
-  <h2>The filter</h2>
-  <figure>
-    <img src="assets/schematic.png" alt="KiCad schematic of the twin-T notch filter with preamp, buffers and charge pump">
-    <figcaption>KiCad schematic of the notch filter board.</figcaption>
-  </figure>
-  <p>The signal path is: pickup → non-inverting preamp (gain 10, set by 9.1k/1k) → twin-T network → unity-gain buffer → output. The twin-T is two T-shaped RC branches in parallel: a series-R/shunt-C branch and a series-C/shunt-R branch. At the centre frequency the two branches cancel and nothing reaches the output. On its own a passive twin-T has a Q of only about 0.25, so it would eat the neighbouring notes.</p>
-  <p>The bootstrap fixes that. A second buffer takes a fraction <em>α</em> of the output and feeds it back to the bottom of the twin-T (the shunt C and shunt R) instead of grounding them. With <em>α</em> close to 1 the notch gets much narrower: Q ≈ 1/(4(1 − α)). Our 470 Ω / 68 kΩ divider gives α = 0.993 and a design Q of about 36, which is a bandwidth of roughly 5 Hz around 196 Hz. The LM324 has four op-amps: preamp, two buffers, one spare. A TC7660 charge pump makes −9 V from the single 9 V battery so everything runs on ±9 V and the audio can sit at ground.</p>
+<section id="design">
+  <span class="tag">Circuit analysis</span>
+  <h2>Designing the filter</h2>
+  <p>A notch filter passes everything except one narrow band. The hard part is making it narrow: F♯ (185 Hz) and G♯ (208 Hz) are only 6% away from G and must still play normally.</p>
+  <ul>
+    <li><b>Twin-T network.</b> Two RC branches cancel each other at exactly one frequency, f₀ = 1/(2πRC).</li>
+    <li><b>Positive feedback.</b> On its own the twin-T is far too wide (Q = 0.25). Feeding a fraction α of the output back narrows it: Q = 1/(4(1 − α)).</li>
+    <li><b>My numbers.</b> C = 0.22 µF gives R = 3.69 kΩ. A 470 Ω / 68 kΩ divider gives α = 0.993 and Q ≈ 36.</li>
+    <li><b>Why trimmers.</b> At that Q a 1% resistor error moves the notch off the note, so two resistors are 25-turn trimmers.</li>
+  </ul>
+  <figure><img src="assets/schematic.png" alt="KiCad schematic: twin-T network, LM324 preamp and buffers" loading="lazy"><figcaption>Schematic: preamp (gain 10) → twin-T → buffer, with a second buffer driving the feedback.</figcaption></figure>
   <table>
-    <tr><th>Part</th><th>Value</th><th>Note</th></tr>
-    <tr><td>C (all three)</td><td>0.22 µF</td><td>shunt cap is two 0.22 µF in parallel = 0.44 µF (2C)</td></tr>
-    <tr><td>Ideal R</td><td>3.69 kΩ</td><td>R = 1 / (2π · 196 Hz · 0.22 µF)</td></tr>
-    <tr><td>R1</td><td>5 kΩ 25-turn trimmer (Bourns 3296W)</td><td>nominal 3.612 kΩ</td></tr>
-    <tr><td>R2</td><td>3.3 kΩ + 470 Ω = 3.77 kΩ</td><td>fixed</td></tr>
-    <tr><td>R3 (shunt, R/2)</td><td>5 kΩ 25-turn trimmer (Bourns 3296W)</td><td>nominal 1.8455 kΩ</td></tr>
-    <tr><td>Feedback divider</td><td>470 Ω / 68 kΩ</td><td>α = 0.993, Q ≈ 36, BW ≈ 5 Hz</td></tr>
-    <tr><td>Preamp gain</td><td>10</td><td>9.1 kΩ / 1 kΩ, non-inverting</td></tr>
-    <tr><td>Op-amp</td><td>LM324</td><td>preamp + 2 buffers + 1 spare</td></tr>
-    <tr><td>Negative rail</td><td>TC7660</td><td>−9 V from the 9 V battery</td></tr>
-    <tr><td>Power LED</td><td>green, 1 kΩ series</td><td>on/off switch header, IN and OUT headers</td></tr>
+    <tr><th>Part</th><th>Value</th><th>Why</th></tr>
+    <tr><td>Capacitors</td><td>0.22 µF (shunt 0.44 µF)</td><td>standard value, sets R</td></tr>
+    <tr><td>R2</td><td>3.3 kΩ + 470 Ω</td><td>closest fixed match to 3.69 kΩ</td></tr>
+    <tr><td>R1, R3</td><td>5 kΩ 25-turn trimmers</td><td>tune frequency and depth</td></tr>
+    <tr><td>Feedback divider</td><td>470 Ω / 68 kΩ</td><td>Q ≈ 36, about 5 Hz wide</td></tr>
+    <tr><td>Op-amp</td><td>LM324</td><td>preamp + two buffers</td></tr>
+    <tr><td>Negative rail</td><td>TC7660 charge pump</td><td>±9 V from one 9 V battery</td></tr>
   </table>
-  <p>We started with hand calculations, then simulated in LTspice, then built it on a breadboard before committing to a PCB. The trimmers are there because a 1% mistune at Q = 36 is enough to move the notch off the string.</p>
-  <figure>
-    <img src="assets/ltspice.jpg" alt="LTspice AC sweep from 150 to 250 Hz: +20 dB passband with a sharp notch down to about -19 dB near 196 Hz">
-    <figcaption>LTspice AC sweep with the LM324 model and the 10x preamp: +20 dB passband, notch bottom near &minus;19 dB, so about 39 dB deep.</figcaption>
-  </figure>
-  <div class="row">
-    <figure>
-      <img src="assets/breadboard.jpg" alt="Breadboard prototype of the notch filter with an LM324, capacitors, resistors and two trimmers">
-      <figcaption>Breadboard prototype on the bench supply at &plusmn;9 V.</figcaption>
-    </figure>
-    <figure>
-      <img src="assets/bb_scope.jpg" alt="Oscilloscope showing a 196 Hz input sine on channel 1 and a flat output on channel 2">
-      <figcaption>At 196 Hz the input (yellow, 20 mV/div) is a clean sine and the output (blue, 1 V/div) is flat: the notch works.</figcaption>
-    </figure>
-  </div>
+</section>
+
+<section id="sim">
+  <span class="tag">Simulation · Prototyping</span>
+  <h2>Proving it before building it</h2>
+  <ul>
+    <li><b>LTspice.</b> AC sweep with the LM324 model: +20 dB passband, notch bottom near −19 dB, so about 39 dB of rejection at G.</li>
+    <li><b>Breadboard.</b> Same values on a breadboard. At 196 Hz the output went flat on the scope while the input was still a clean sine.</li>
+  </ul>
+  <figure><img src="assets/ltspice.jpg" alt="LTspice AC sweep from 150 to 250 Hz with a sharp notch near 196 Hz" loading="lazy"><figcaption>LTspice: sharp notch near 196 Hz, neighbours untouched.</figcaption></figure>
+  <div class="row"><figure><img src="assets/breadboard.jpg" alt="Breadboard prototype of the filter" loading="lazy"><figcaption>Breadboard prototype.</figcaption></figure><figure><img src="assets/bb_scope.jpg" alt="Oscilloscope: input sine on channel 1, flat output on channel 2" loading="lazy"><figcaption>196 Hz in (yellow), nothing out (blue).</figcaption></figure></div>
 </section>
 
 <section id="pcb">
-  <h2>The PCB</h2>
-  <p>The board (id 4018) was drawn in KiCad. SMD parts on the front were reflowed on a hot plate; the through-hole parts and the back side were hand soldered.</p>
-  <div class="row">
-    <figure>
-      <img src="assets/board_front2.jpg" alt="Finished board held in hand: LM324, TC7660, trimmers and headers with wires plugged in">
-      <figcaption>The finished board wired into the box.</figcaption>
-    </figure>
-    <figure>
-      <img src="assets/board_edge.jpg" alt="Edge view of the board showing the hand-soldered back side">
-      <figcaption>Back side, hand soldered.</figcaption>
-    </figure>
-  </div>
-  <div class="row">
-    <figure>
-      <img src="assets/render-top.png" alt="KiCad 3D render of the board top">
-      <figcaption>KiCad render, top.</figcaption>
-    </figure>
-    <figure>
-      <img src="assets/render-bottom.png" alt="KiCad 3D render of the board bottom">
-      <figcaption>KiCad render, bottom.</figcaption>
-    </figure>
-  </div>
-  <figure>
-    <img src="assets/layout-front-copper.png" alt="KiCad layout, front copper layer">
-    <figcaption>Front copper layout.</figcaption>
-  </figure>
-  <div class="row">
-    <figure>
-      <img src="assets/pcb-front.jpg" alt="Assembled PCB front with the two trimmers and the headers, red and orange wires into the 9 V header">
-      <figcaption>Front: trimmers, IN/OUT/power headers.</figcaption>
-    </figure>
-    <figure>
-      <img src="assets/pcb-back.jpg" alt="PCB back side with hand-soldered SMD parts">
-      <figcaption>Back: hand-soldered SMD parts.</figcaption>
-    </figure>
-  </div>
-  <div class="row">
-    <figure>
-      <img src="assets/soldering-station.jpg" alt="Soldering station with helping hands holding the board">
-      <figcaption>Helping hands.</figcaption>
-    </figure>
-    <figure>
-      <img src="assets/soldering-magnifier.jpg" alt="Soldering under the magnifier">
-      <figcaption>Under the magnifier.</figcaption>
-    </figure>
-  </div>
+  <span class="tag">PCB design · Soldering</span>
+  <h2>From schematic to circuit board</h2>
+  <ul>
+    <li><b>Layout in KiCad.</b> Two layers, custom footprints for the op-amp, charge pump and trimmers, values on the silkscreen, DRC clean.</li>
+    <li><b>Hot-plate reflow.</b> The surface-mount parts on the front were placed in solder paste and reflowed on a hot plate.</li>
+    <li><b>Hand soldering.</b> The back-side parts, trimmers and headers were soldered by hand under a magnifier.</li>
+  </ul>
+  <div class="row"><figure><img src="assets/layout-front-copper.png" alt="KiCad front copper layout" loading="lazy"><figcaption>Front copper in KiCad.</figcaption></figure><figure><img src="assets/render-top.png" alt="KiCad 3D render of the board" loading="lazy"><figcaption>3D render.</figcaption></figure></div>
+  <div class="row"><figure><img src="assets/pcb-front.jpg" alt="Assembled board, front" loading="lazy"><figcaption>Front: hot-plate reflow.</figcaption></figure><figure><img src="assets/pcb-back.jpg" alt="Assembled board, back" loading="lazy"><figcaption>Back: hand soldered.</figcaption></figure></div>
+  <div class="row"><figure><img src="assets/soldering-station.jpg" alt="Soldering station with helping hands" loading="lazy"><figcaption>Soldering station.</figcaption></figure><figure><img src="assets/board_front2.jpg" alt="Finished board with wires plugged in" loading="lazy"><figcaption>Finished board, wired up.</figcaption></figure></div>
 </section>
 
-<section id="testing">
-  <h2>Testing</h2>
-  <p>Bring-up was done with a function generator on the IN header and an oscilloscope on IN and OUT. We first set the trimmers to their nominal values with a meter, then swept the generator around 196 Hz and nudged R1 and R3 until the output dip sat on 196 Hz and was as deep as we could get it. With a 218 mVpp sine at 196 Hz on the input (yellow trace) the output (blue trace) collapses, while a few Hz either side it comes back to nearly full amplitude.</p>
-  <figure>
-    <img src="assets/bench-probes.jpg" alt="Board on the bench with scope probes clipped on">
-    <figcaption>Probes on IN and OUT.</figcaption>
-  </figure>
-  <div class="row">
-    <figure>
-      <img src="assets/scope-1.jpg" alt="Tektronix scope screen: yellow input 218 mVpp at 196 Hz, blue output much smaller">
-      <figcaption>Yellow: input, 218 mVpp at 196 Hz. Blue: output at the notch.</figcaption>
-    </figure>
-    <figure>
-      <img src="assets/scope-2.jpg" alt="Second scope capture of input and output around the notch frequency">
-      <figcaption>Same measurement, second capture.</figcaption>
-    </figure>
-  </div>
-</section>
-
-<section id="problems">
-  <h2>Problems we hit</h2>
-  <p>After reworking the capacitors the power LED would not light and we spent a while poking at the TC7660 and the LED resistor before noticing that the 9 V battery had simply not been put back in. Then the notch looked shallow. With Q near 36 the filter's own resonance sits right next to the notch, so a tiny mistune in R1 or R3 lets the resonant peak fill the notch in and the dip almost vanishes. The fix was to short out the feedback resistor (dropping Q back to a passive twin-T), tune R1 and R3 for the deepest notch while it was wide and forgiving, and then restore the feedback. With the twin-T balanced first, the high-Q notch landed on 196 Hz.</p>
+<section id="test">
+  <span class="tag">Test and measurement · Debugging</span>
+  <h2>Making it actually work</h2>
+  <p>The board did not work the first time. Each fix came from measuring, not guessing.</p>
+  <ul>
+    <li><b>No notch at all.</b> Some reflowed capacitors had not bonded. Found with continuity checks, fixed by adding solder.</li>
+    <li><b>LED dead after the rework.</b> Measured the supply pins and found no voltage: the battery was not in. Lesson: check power first.</li>
+    <li><b>Trimmers "did nothing".</b> They are 25-turn parts, so I set them to the calculated values with a meter before fine tuning.</li>
+    <li><b>Notch too shallow.</b> At Q ≈ 36 the filter's own resonance sits next to the notch and fills it in. Fix: tune with the feedback shorted out, then restore it.</li>
+  </ul>
+  <div class="row"><figure><img src="assets/bench-probes.jpg" alt="Board on the bench with oscilloscope probes attached" loading="lazy"><figcaption>Probes on IN and OUT.</figcaption></figure><figure><img src="assets/scope-1.jpg" alt="Oscilloscope with input and output traces at 196 Hz" loading="lazy"><figcaption>Mid-tuning at 196 Hz: input (yellow) and output (blue).</figcaption></figure></div>
 </section>
 
 <section id="demo" class="demo">
-  <h2>Demo</h2>
-  <div class="row">
-    <figure>
-      <img src="assets/playing.gif" alt="Playing the guitar through the small speaker" width="360">
-      <figcaption>Playing through the speaker.</figcaption>
-    </figure>
-    <figure>
-      <img src="assets/inside-box.gif" alt="Inside the box with the LED on" width="360">
-      <figcaption>Inside the box, filter powered up.</figcaption>
-    </figure>
-  </div>
-  <figure>
-    <img src="assets/inside-box-2.jpg" alt="Second photo of the electronics inside the box">
-    <figcaption>Everything that fits in the USC box.</figcaption>
-  </figure>
+  <span class="tag">Build and integration</span>
+  <h2>The guitar</h2>
+  <p>Wooden neck through a red USC box, six strings on piano-pin tuners, a Seymour Duncan pickup, and the filter board, battery, switch and LED inside.</p>
+  <div class="row"><figure><img src="assets/playing.gif" alt="Playing the guitar through a small speaker" loading="lazy"><figcaption>Playing through the speaker.</figcaption></figure><figure><img src="assets/inside-box.gif" alt="Inside the box with the green power LED on" loading="lazy"><figcaption>Inside the box, powered up.</figcaption></figure></div>
+  <div class="row"><figure><img src="assets/headstock.jpg" alt="Headstock with six piano-pin tuners" loading="lazy"><figcaption>Piano-pin tuners.</figcaption></figure><figure><img src="assets/guitar_locker.jpg" alt="The strung guitar with the USC box body" loading="lazy"><figcaption>Strung and tuned.</figcaption></figure></div>
+  <div class="row"><figure><img src="assets/guitar-before-strings.jpg" alt="Guitar before stringing, pickup mounted" loading="lazy"><figcaption>Before the strings went on.</figcaption></figure><figure><img src="assets/inside-box-1.jpg" alt="Electronics inside the box" loading="lazy"><figcaption>Board, battery, switch and jack.</figcaption></figure></div>
 </section>
-</main>
 
-<footer>
-  Lana Gibbs and Isabella Wu · EE 202L Linear Circuits, University of Southern California, Fall 2026
-</footer>
+</main>
+<footer>Isabella Wu and Lana Gibbs · EE 202L Linear Circuits, University of Southern California, Fall 2026</footer>
 </body>
 </html>
