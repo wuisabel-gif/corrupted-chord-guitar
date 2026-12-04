@@ -1,0 +1,5 @@
+# GitHub ignores "data" languages like KiCad in the language bar unless told otherwise
+*.kicad_pcb linguist-detectable
+*.kicad_sch linguist-detectable
+*.kicad_mod linguist-detectable
+*.kicad_sym linguist-detectable
