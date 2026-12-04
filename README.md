@@ -68,6 +68,13 @@ Hand soldering left burnt flux around the joints and long leads sticking out of 
 
 KiCad sources are in [`pcb/4018/`](pcb/4018) (schematic PDF: [`4018.pdf`](pcb/4018/4018.pdf)).
 
+### Problems we ran into
+
+- **Capacitors without enough solder.** The hot plate did not wet the capacitor pads properly, so the notch did not show up at all on first power-up. We added solder to every capacitor on the front by hand.
+- **"Dead" board.** After the rework the LED would not light and the trimmers did nothing. Nothing was shorted: the 9 V battery was not in the holder. Check the supply pins first.
+- **Trimmers that seemed to do nothing.** They are 25-turn parts, so a few turns barely move the resistance, and the notch is only about 5 Hz wide. Setting R1 and R3 to the calculated values with a multimeter first fixed this.
+- **Shallow notch.** At Q ≈ 36 a slightly unbalanced twin-T fills the notch in. Tuning with the feedback shorted out (low Q, wide notch) and then restoring it makes the null easy to find.
+
 ## Photos
 
 ### Design and simulation
