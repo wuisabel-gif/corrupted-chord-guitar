@@ -2,9 +2,9 @@
 
 Final project for EE 202L Linear Circuits (USC, Fall 2026) by Lana Gibbs and Isabella Wu.
 
-<p><img src="assets/guitar-hero.jpg" width="45%" alt="The finished guitar"> <img src="assets/playing.gif" width="45%" alt="Playing the guitar"></p>
+<p><img src="assets/guitar-hero.jpg" height="440" alt="The finished guitar"> <img src="assets/pcb-front.jpg" height="440" alt="The assembled PCB"></p>
 
-<p><img src="assets/pcb-front.jpg" width="45%" alt="The assembled PCB"> <img src="assets/inside-box.gif" width="45%" alt="Inside the box"></p>
+<p><img src="assets/playing.gif" height="440" alt="Playing the guitar"> <img src="assets/inside-box.gif" height="440" alt="Inside the box"></p>
 
 A custom-box electric guitar (wooden neck through a red custom box, six strings, Seymour Duncan pickup, 1/4" jack to a small speaker) with an active twin-T notch filter on a custom PCB. The filter suppresses the open G string fundamental at 196 Hz while leaving the neighbouring notes (F# 185 Hz, G# 208 Hz) alone.
 
