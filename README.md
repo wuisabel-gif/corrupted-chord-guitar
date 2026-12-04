@@ -93,3 +93,7 @@ KiCad sources are in [`pcb/4018/`](pcb/4018) (schematic PDF: [`4018.pdf`](pcb/40
 - `pcb/4018/` – KiCad project for the filter board: `4018.kicad_sch`, `4018.kicad_pcb`, `4018.kicad_pro`, schematic PDF, netlist and 3D renders
 - `pcb/lib/`, `pcb/components/` – the custom symbols, footprints and STEP models the project uses (LM324, TC7660, 3296W trimmers)
 - `README.md` – this file
+
+## Acknowledgements
+
+Thanks to Walter and Nathan, Prof. Schober, the EE 202L TAs, and the makerspace staff for the tools, parts, bench time and help that made this build possible.
