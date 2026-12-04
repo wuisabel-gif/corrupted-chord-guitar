@@ -93,7 +93,3 @@ KiCad sources are in [`pcb/4018/`](pcb/4018) (schematic PDF: [`4018.pdf`](pcb/40
 - `pcb/4018/` – KiCad project for the filter board: `4018.kicad_sch`, `4018.kicad_pcb`, `4018.kicad_pro`, schematic PDF, netlist and 3D renders
 - `pcb/lib/`, `pcb/components/` – the custom symbols, footprints and STEP models the project uses (LM324, TC7660, 3296W trimmers)
 - `README.md` – this file
-
-## Hosting
-
-The site is plain HTML/CSS with no build step. `index.html` sits at the repo root, so GitHub Pages can serve it directly from the `main` branch root (Settings → Pages → Deploy from a branch → `main` / `(root)`).
