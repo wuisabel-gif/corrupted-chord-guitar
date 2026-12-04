@@ -43,3 +43,4 @@ td.q { font-family:ui-monospace,Menlo,Consolas,monospace; color:var(--accent); w
 .files { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.85rem; }
 footer { border-top:1px solid var(--line); color:var(--muted); font-size:.8rem; text-align:center; padding:1.4rem 1rem; }
 @media (max-width:820px) { .cols { grid-template-columns:1fr; } .gallery,.row { grid-template-columns:1fr; } .head h1 { font-size:1.8rem; } }
+.ba img { height:320px; width:100%; object-fit:cover; }

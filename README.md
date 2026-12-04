@@ -1,5 +1,7 @@
 # The Corrupted Chord
 
+**Project site: https://wuisabel-gif.github.io/corrupted-chord-guitar/**
+
 Final project for EE 202L Linear Circuits (USC, Fall 2026) by Lana Gibbs and Isabella Wu.
 
 <p><img src="assets/guitar-hero.jpg" height="440" alt="The finished guitar"> <img src="assets/pcb-front.jpg" height="440" alt="The assembled PCB"></p>
@@ -54,6 +56,15 @@ At Q ≈ 36 a 1 % change in R1 moves the notch by about 1 Hz, which is why R1 an
 - SMD parts on the front were reflowed on a hot plate; the back side and through-hole parts (trimmers, jack, switch) were hand soldered.
 - Bring-up: check ±9 V at the LM324 pins first. With no battery in, nothing responds to the trimmers.
 - Tuning: short RQ2 to drop the Q, drive 196 Hz from a function generator, turn R1 and R3 for the smallest output on the scope, then remove the short and touch up R1.
+
+### Before and after cleanup
+
+Hand soldering left burnt flux around the joints and long leads sticking out of the back. We cleaned the flux off and trimmed the leads, then wired the headers on the front.
+
+| | Before | After |
+|---|---|---|
+| Back | <img src="assets/pcb-back.jpg" height="260" alt="Back before cleaning"> | <img src="assets/board_back2.jpg" height="260" alt="Back after cleaning"> |
+| Front | <img src="assets/pcb-front.jpg" height="260" alt="Front at first power-up"> | <img src="assets/board_front2.jpg" height="260" alt="Front fully wired"> |
 
 KiCad sources are in [`pcb/4018/`](pcb/4018) (schematic PDF: [`4018.pdf`](pcb/4018/4018.pdf)).
 
