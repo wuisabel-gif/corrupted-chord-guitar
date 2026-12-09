@@ -4,9 +4,7 @@
 
 Final project for EE 202L Linear Circuits (USC, Fall 2026) by Lana Gibbs and Isabella Wu.
 
-<p><img src="assets/guitar-hero.jpg" height="440" alt="The finished guitar"> <img src="assets/pcb-front.jpg" height="440" alt="The assembled PCB"></p>
-
-<p><img src="assets/playing.gif" height="440" alt="Playing the guitar"> <img src="assets/inside-box.gif" height="440" alt="Inside the box"></p>
+<p><img src="assets/guitar-hero.jpg" height="297" alt="The finished guitar"> <img src="assets/pcb-front.jpg" height="297" alt="The assembled PCB"> <img src="assets/playing.gif" height="297" alt="Playing the guitar"> <img src="assets/inside-box.gif" height="297" alt="Inside the box"></p>
 
 A custom-box electric guitar (wooden neck through a red custom box, six strings, Seymour Duncan pickup, 1/4" jack to a small speaker) with an active twin-T notch filter on a custom PCB. The filter suppresses the open G string fundamental at 196 Hz while leaving the neighbouring notes (F# 185 Hz, G# 208 Hz) alone.
 
@@ -81,27 +79,21 @@ KiCad sources are in [`pcb/4018/`](pcb/4018) (schematic PDF: [`4018.pdf`](pcb/40
 
 <p><img src="assets/schematic.png" width="100%" alt="Schematic"></p>
 
-<p><img src="assets/ltspice.jpg" height="230" alt="LTspice sweep"> <img src="assets/layout-front-copper.png" height="230" alt="PCB layout"></p>
+<p><img src="assets/ltspice.jpg" height="243" alt="LTspice sweep"> <img src="assets/layout-front-copper.png" height="243" alt="PCB layout"></p>
 
-<p><img src="assets/render-top.png" height="230" alt="3D render, top"> <img src="assets/render-bottom.png" height="230" alt="3D render, bottom"></p>
+<p><img src="assets/render-top.png" height="266" alt="3D render, top"> <img src="assets/render-bottom.png" height="266" alt="3D render, bottom"></p>
 
 ### Breadboard and bench
 
-<p><img src="assets/breadboard.jpg" height="230" alt="Breadboard prototype"> <img src="assets/bb_scope.jpg" height="230" alt="Breadboard scope capture"></p>
-
-<p><img src="assets/scope-1.jpg" height="230" alt="PCB scope capture"> <img src="assets/pcb-back.jpg" height="230" alt="Back of the PCB"></p>
+<p><img src="assets/breadboard.jpg" height="189" alt="Breadboard prototype"> <img src="assets/bb_scope.jpg" height="189" alt="Breadboard scope capture"> <img src="assets/scope-1.jpg" height="189" alt="PCB scope capture"></p>
 
 ### Soldering and the board
 
-<p><img src="assets/soldering-station.jpg" height="300" alt="Soldering station"> <img src="assets/soldering-magnifier.jpg" height="300" alt="Soldering under the magnifier"> <img src="assets/bench-probes.jpg" height="300" alt="Probing the board"></p>
-
-<p><img src="assets/board_front2.jpg" height="300" alt="Board front"> <img src="assets/board_edge.jpg" height="300" alt="Board edge"> <img src="assets/board_back2.jpg" height="300" alt="Board back"></p>
+<p><img src="assets/soldering-station.jpg" height="259" alt="Soldering station"> <img src="assets/soldering-magnifier.jpg" height="259" alt="Soldering under the magnifier"> <img src="assets/bench-probes.jpg" height="259" alt="Probing the board"> <img src="assets/board_edge.jpg" height="259" alt="Board edge"></p>
 
 ### Building the guitar
 
-<p><img src="assets/guitar-before-strings.jpg" height="300" alt="Before strings"> <img src="assets/headstock.jpg" height="300" alt="Headstock"> <img src="assets/guitar_locker.jpg" height="300" alt="Finished guitar"></p>
-
-<p><img src="assets/inside-box-1.jpg" height="300" alt="Inside the box"> <img src="assets/inside-box-2.jpg" height="300" alt="Wiring inside the box"> <img src="assets/scope-2.jpg" height="300" alt="Testing on the scope"></p>
+<p><img src="assets/guitar-before-strings.jpg" height="237" alt="Before strings"> <img src="assets/headstock.jpg" height="237" alt="Headstock"> <img src="assets/guitar_locker.jpg" height="237" alt="Finished guitar"> <img src="assets/inside-box-1.jpg" height="237" alt="Inside the box"> <img src="assets/inside-box-2.jpg" height="237" alt="Wiring inside the box"></p>
 
 ## What is in this repo
 
